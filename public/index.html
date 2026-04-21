@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>IoT Dashboard</title>
+</head>
+<body>
+  <h1>IoT Sensor Data</h1>
+  <p id="temp">Temperature: --</p>
+  <p id="time">Timestamp: --</p>
+
+  <script>
+    const ws = new WebSocket("ws://localhost:3000");
+
+    ws.onmessage = (event) => {
+      const data = JSON.parse(event.data);
+      document.getElementById("temp").innerText =
+        "Temperature: " + data.temperature + " °C";
+      document.getElementById("time").innerText =
+        "Timestamp: " + data.timestamp;
+    };
+  </script>
+</body>
+</html>
